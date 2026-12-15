@@ -1,0 +1,92 @@
+============================================================
+MARKET BASKET ANALYSIS - BUSINESS INSIGHTS
+============================================================
+
+1. TOP SELLING PRODUCTS
+----------------------------------------
+WORLD WAR 2 GLIDERS ASSTD DESIGNS: 106139 units sold
+WHITE HANGING HEART T-LIGHT HOLDER: 94658 units sold
+PAPER CRAFT , LITTLE BIRDIE: 80995 units sold
+ASSORTED COLOUR BIRD ORNAMENT: 80082 units sold
+MEDIUM CERAMIC TOP STORAGE JAR: 78033 units sold
+JUMBO BAG RED RETROSPOT: 77699 units sold
+BROCADE RING PURSE: 70369 units sold
+PACK OF 60 PINK PAISLEY CAKE CASES: 56061 units sold
+60 TEATIME FAIRY CAKE CASES: 54028 units sold
+SMALL POPCORN HOLDER: 48561 units sold
+
+2. PRODUCT ASSOCIATION INSIGHTS
+----------------------------------------
+
+Customers purchasing RED HANGING HEART T-LIGHT HOLDER also tend to purchase WHITE HANGING HEART T-LIGHT HOLDER.
+Support: 3.22%
+Confidence: 70.23%
+Lift: 4.89
+
+Customers purchasing WOODEN PICTURE FRAME WHITE FINISH also tend to purchase WOODEN FRAME ANTIQUE WHITE.
+Support: 2.98%
+Confidence: 55.78%
+Lift: 10.19
+
+Customers purchasing WOODEN FRAME ANTIQUE WHITE also tend to purchase WOODEN PICTURE FRAME WHITE FINISH.
+Support: 2.98%
+Confidence: 54.50%
+Lift: 10.19
+
+Customers purchasing JUMBO STORAGE BAG SUKI also tend to purchase JUMBO BAG RED RETROSPOT.
+Support: 2.90%
+Confidence: 47.49%
+Lift: 5.70
+
+Customers purchasing JUMBO BAG RED RETROSPOT also tend to purchase JUMBO STORAGE BAG SUKI.
+Support: 2.90%
+Confidence: 34.73%
+Lift: 5.70
+
+Customers purchasing SWEETHEART CERAMIC TRINKET BOX also tend to purchase STRAWBERRY CERAMIC TRINKET BOX.
+Support: 2.71%
+Confidence: 70.38%
+Lift: 11.97
+
+Customers purchasing STRAWBERRY CERAMIC TRINKET BOX also tend to purchase SWEETHEART CERAMIC TRINKET BOX.
+Support: 2.71%
+Confidence: 46.11%
+Lift: 11.97
+
+Customers purchasing HEART OF WICKER LARGE also tend to purchase HEART OF WICKER SMALL.
+Support: 2.70%
+Confidence: 51.11%
+Lift: 8.90
+
+Customers purchasing HEART OF WICKER SMALL also tend to purchase HEART OF WICKER LARGE.
+Support: 2.70%
+Confidence: 47.00%
+Lift: 8.90
+
+Customers purchasing JUMBO SHOPPER VINTAGE RED PAISLEY also tend to purchase JUMBO BAG RED RETROSPOT.
+Support: 2.67%
+Confidence: 46.27%
+Lift: 5.55
+
+3. BUSINESS STRATEGIES
+----------------------------------------
+
+Product Bundling:
+Combine frequently associated products into special bundles to encourage customers to purchase multiple items.
+
+Cross-Selling:
+Recommend related products on the shopping website based on customers' current selections.
+
+Store Layout Optimization:
+Place frequently associated products near each other to improve product discovery and shopping convenience.
+
+Inventory Management:
+Use frequently purchased product patterns to support stock planning and reduce the risk of stock shortages.
+
+Targeted Promotions:
+Create promotional offers for products that show strong purchasing associations.
+
+4. ANALYSIS LIMITATIONS
+----------------------------------------
+
+Association rules indicate purchasing patterns, not cause-and-effect relationships. Business decisions should also consider support, sales volume, profit margins and customer demand.
