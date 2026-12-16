@@ -1,4 +1,4 @@
-import pandas as pd
+﻿import pandas as pd
 import networkx as nx
 import matplotlib.pyplot as plt
 import textwrap
@@ -16,6 +16,9 @@ basket = pd.read_csv(
 
 basket = basket.loc[:, basket.sum() >= 150]
 basket = basket.astype(pd.SparseDtype(bool, False))
+
+# Product popularity based on transaction frequency
+popularity = basket.sum(axis=0).to_dict()
 
 print("Generating frequent itemsets...")
 
@@ -42,7 +45,17 @@ for _, row in rules.iterrows():
         product2 = next(iter(row["consequents"]))
 
         if product1 != product2:
-            G.add_edge(product1, product2, weight=row["lift"])
+            if G.has_edge(product1, product2):
+                G[product1][product2]["weight"] = max(
+                    G[product1][product2]["weight"],
+                    row["lift"]
+                )
+            else:
+                G.add_edge(
+                    product1,
+                    product2,
+                    weight=row["lift"]
+                )
 
 top_nodes = sorted(
     G.degree(),
@@ -64,6 +77,36 @@ labels = {
     for node in small_G.nodes()
 }
 
+# Node size based on product popularity
+node_popularity = [
+    popularity.get(node, 0)
+    for node in small_G.nodes()
+]
+
+min_pop = min(node_popularity)
+max_pop = max(node_popularity)
+
+node_sizes = [
+    3000 + 5000 * (value - min_pop) / (max_pop - min_pop)
+    if max_pop > min_pop else 5500
+    for value in node_popularity
+]
+
+# Edge thickness based on Lift
+edge_weights = [
+    small_G[u][v]["weight"]
+    for u, v in small_G.edges()
+]
+
+min_lift = min(edge_weights)
+max_lift = max(edge_weights)
+
+edge_widths = [
+    1.5 + 4.5 * (value - min_lift) / (max_lift - min_lift)
+    if max_lift > min_lift else 3
+    for value in edge_weights
+]
+
 os.makedirs("outputs/graphs", exist_ok=True)
 
 plt.figure(figsize=(28, 22))
@@ -78,14 +121,14 @@ pos = nx.spring_layout(
 nx.draw_networkx_edges(
     small_G,
     pos,
-    width=1.2,
-    alpha=0.35
+    width=edge_widths,
+    alpha=0.45
 )
 
 nx.draw_networkx_nodes(
     small_G,
     pos,
-    node_size=6000
+    node_size=node_sizes
 )
 
 nx.draw_networkx_labels(
@@ -114,4 +157,6 @@ plt.savefig(
 plt.close()
 
 print("\nReadable Product Network Saved Successfully!")
+print("Node size: Based on product popularity")
+print("Edge thickness: Based on Lift")
 print("File: outputs/graphs/product_network_readable.png")

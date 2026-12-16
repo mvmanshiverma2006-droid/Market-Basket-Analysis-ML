@@ -480,6 +480,9 @@ results = [
     ["Filtered Products for Mining", "1,739"],
     ["Apriori Frequent Itemsets", "6,077"],
     ["FP-Growth Frequent Itemsets", "6,077"],
+    ["Apriori Execution Time", "20.7098 seconds"],
+    ["FP-Growth Execution Time", "6.9752 seconds"],
+    ["FP-Growth Speed Improvement", "Approximately 2.97x faster"],
     ["Association Rules", "4,737"],
     ["Original Product Network", "568 products, 1,234 connections"],
     ["Filtered Product Network", "14 products, 30 connections"]
@@ -488,9 +491,18 @@ results = [
 add_table(results, [235, 245])
 
 add_paragraph(
-    "Apriori and FP-Growth generated 6,077 frequent itemsets each "
-    "using the same mining configuration. Association rule mining "
-    "generated 4,737 rules after applying the selected thresholds."
+    "Both Apriori and FP-Growth generated 6,077 frequent itemsets "
+    "using the same mining configuration. Apriori completed the "
+    "execution in 20.7098 seconds, whereas FP-Growth completed it "
+    "in 6.9752 seconds. In this experimental run, FP-Growth was "
+    "approximately 2.97 times faster than Apriori."
+)
+
+add_paragraph(
+    "The execution times represent a single experimental run and "
+    "may vary depending on hardware, system load, and software "
+    "environment. Association rule mining generated 4,737 rules "
+    "after applying the selected thresholds."
 )
 
 # --------------------------------------------------
@@ -534,30 +546,77 @@ add_graph(
 add_heading("9. BUSINESS INSIGHTS AND APPLICATIONS")
 
 add_paragraph(
-    "The discovered association rules provide useful information "
-    "about products that are frequently purchased together. "
-    "Retail businesses can use these patterns to improve product "
-    "placement and recommendation strategies."
+    "Association rule mining identifies products that frequently "
+    "occur together in customer transactions. These patterns can "
+    "help retailers improve product bundling, cross-selling, store "
+    "layout, inventory planning, and online recommendations."
 )
 
-insights = [
-    "Product Bundling: Frequently associated products can be offered together.",
-    "Cross-Selling: Related products can be recommended to customers.",
-    "Store Layout: Related products can be placed near each other.",
-    "Inventory Planning: Product relationships can support stock planning.",
-    "Promotional Strategies: Product combinations can be used for offers.",
-    "Online Recommendations: The recommendation engine can suggest "
-    "related products during shopping."
-]
-
-for item in insights:
-    add_paragraph("• " + item)
+add_subheading("9.1 Product Bundling")
 
 add_paragraph(
-    "Association rules indicate relationships in historical transactions. "
-    "They do not establish that one product purchase causes another. "
-    "Business decisions should also consider support, sales volume, "
-    "profit margins, and customer demand."
+    "The association RED HANGING HEART T-LIGHT HOLDER and "
+    "WHITE HANGING HEART T-LIGHT HOLDER has a support of 3.22%, "
+    "confidence of 70.23%, and lift of 4.89. Retailers can test "
+    "a combined product offer or display these products together "
+    "to encourage customers to purchase both."
+)
+
+add_subheading("9.2 Cross-Selling Recommendations")
+
+add_paragraph(
+    "The rule SWEETHEART CERAMIC TRINKET BOX to "
+    "STRAWBERRY CERAMIC TRINKET BOX shows support of 2.71%, "
+    "confidence of 70.38%, and lift of 11.97. An online store "
+    "can recommend the related trinket box when a customer views "
+    "or adds the first product to the shopping cart."
+)
+
+add_subheading("9.3 Store Layout Optimization")
+
+add_paragraph(
+    "HEART OF WICKER LARGE and HEART OF WICKER SMALL show "
+    "a strong purchasing relationship, with support of 2.70% "
+    "and lift of 8.90. A retailer can consider placing these "
+    "related products in nearby sections for easier discovery."
+)
+
+add_subheading("9.4 Inventory and Stock Planning")
+
+add_paragraph(
+    "Frequently associated products can be monitored together "
+    "when planning inventory. Retailers can review historical "
+    "sales volume and stock availability of related products "
+    "to reduce the possibility of one item being unavailable "
+    "when demand for its associated product increases."
+)
+
+add_subheading("9.5 Targeted Promotions")
+
+add_paragraph(
+    "Products with strong association rules can be considered "
+    "for limited-time combination offers. Before launching "
+    "promotions, retailers should evaluate product margins, "
+    "discount costs, sales volume, and customer demand."
+)
+
+add_subheading("9.6 Online Recommendation System")
+
+add_paragraph(
+    "The developed recommendation system can suggest associated "
+    "products when customers search for or select an item. "
+    "Recommendations based on confidence and lift can help "
+    "customers discover complementary products and support "
+    "cross-selling opportunities."
+)
+
+add_paragraph(
+    "These association rules describe relationships in historical "
+    "transactions and do not prove that purchasing one product "
+    "causes the purchase of another. The recommendations are "
+    "suggested business strategies and should be evaluated using "
+    "real sales performance, support, profit margins, and "
+    "customer demand before implementation."
 )
 
 # --------------------------------------------------
