@@ -198,3 +198,6 @@ The project generates:
 
 This project demonstrates how Market Basket Analysis can help retailers understand customer purchasing patterns, recommend related products, and develop effective cross-selling and product bundling strategies.
 
+
+## Live Project Demo
+https://market-basket-analysis-ml.onrender.com
